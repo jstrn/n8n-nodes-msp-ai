@@ -1,0 +1,220 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.timeProperties = void 0;
+exports.timeProperties = [
+    {
+        displayName: 'Operation',
+        name: 'operation',
+        type: 'options',
+        noDataExpression: true,
+        displayOptions: {
+            show: {
+                resource: ['time'],
+            },
+        },
+        options: [
+            {
+                name: 'Create',
+                value: 'create',
+                description: 'Create a time entry',
+                action: 'Create a time entry',
+            },
+            {
+                name: 'Delete',
+                value: 'delete',
+                description: 'Delete a time entry',
+                action: 'Delete a time entry',
+            },
+            {
+                name: 'Get',
+                value: 'get',
+                description: 'Get a time entry by ID',
+                action: 'Get a time entry',
+            },
+            {
+                name: 'Get Many',
+                value: 'getAll',
+                description: 'Get many time entries',
+                action: 'Get many time entries',
+            },
+            {
+                name: 'Search',
+                value: 'search',
+                description: 'Search time entries',
+                action: 'Search time entries',
+            },
+            {
+                name: 'Update',
+                value: 'update',
+                description: 'Update a time entry',
+                action: 'Update a time entry',
+            },
+        ],
+        default: 'create',
+    },
+    {
+        displayName: 'Time Entry ID',
+        name: 'timeEntryId',
+        type: 'string',
+        default: '',
+        required: true,
+        displayOptions: {
+            show: {
+                resource: ['time'],
+                operation: ['get', 'update', 'delete'],
+            },
+        },
+        description: 'The ID of the time entry',
+    },
+    {
+        displayName: 'Time Start',
+        name: 'timeStart',
+        type: 'string',
+        default: '',
+        required: true,
+        displayOptions: {
+            show: {
+                resource: ['time'],
+                operation: ['create'],
+            },
+        },
+        description: 'Start time (YYYY-MM-DD HH:mm:ss)',
+    },
+    {
+        displayName: 'Conditions',
+        name: 'conditions',
+        type: 'string',
+        default: '',
+        required: true,
+        displayOptions: {
+            show: {
+                resource: ['time'],
+                operation: ['search'],
+            },
+        },
+        description: 'Search conditions to filter time entries (e.g., chargeCode/ID=123 or member/identifier="jsmith")',
+        placeholder: 'company/ID=250',
+    },
+    {
+        displayName: 'Return All',
+        name: 'returnAll',
+        type: 'boolean',
+        displayOptions: {
+            show: {
+                resource: ['time'],
+                operation: ['getAll', 'search'],
+            },
+        },
+        default: false,
+        description: 'Whether to return all results or only up to a given limit',
+    },
+    {
+        displayName: 'Fields',
+        name: 'fields',
+        type: 'string',
+        displayOptions: {
+            show: {
+                resource: ['time'],
+                operation: ['get', 'getAll', 'search'],
+            },
+        },
+        default: '',
+        description: 'Comma-separated list of fields to return (e.g., ID,timeStart,timeEnd). Leave empty to return all fields.',
+        placeholder: 'ID,timeStart,timeEnd,member,company',
+    },
+    {
+        displayName: 'Limit',
+        name: 'limit',
+        type: 'number',
+        displayOptions: {
+            show: {
+                resource: ['time'],
+                operation: ['getAll', 'search'],
+                returnAll: [false],
+            },
+        },
+        typeOptions: {
+            minValue: 1,
+        },
+        default: 100,
+        description: 'Max number of results to return',
+    },
+    {
+        displayName: 'Additional Fields',
+        name: 'additionalFields',
+        type: 'collection',
+        placeholder: 'Add Field',
+        displayOptions: {
+            show: {
+                resource: ['time'],
+                operation: ['create', 'update'],
+            },
+        },
+        default: {},
+        options: [
+            {
+                displayName: 'Billable',
+                name: 'billable',
+                type: 'boolean',
+                default: true,
+                description: 'Whether the time entry is billable',
+            },
+            {
+                displayName: 'Charge Code',
+                name: 'chargeCode',
+                type: 'string',
+                default: '',
+                description: 'The charge code for the time entry',
+            },
+            {
+                displayName: 'Company ID',
+                name: 'company',
+                type: 'string',
+                default: '',
+                description: 'The company associated with this time entry',
+            },
+            {
+                displayName: 'Member ID',
+                name: 'member',
+                type: 'string',
+                default: '',
+                description: 'The member associated with this time entry',
+            },
+            {
+                displayName: 'Notes',
+                name: 'notes',
+                type: 'string',
+                default: '',
+                description: 'Notes about the time entry',
+            },
+            {
+                displayName: 'Time End',
+                name: 'timeEnd',
+                type: 'string',
+                default: '',
+                description: 'End time (YYYY-MM-DD HH:mm:ss)',
+            },
+            {
+                displayName: 'Work Type',
+                name: 'workType',
+                type: 'options',
+                options: [
+                    {
+                        name: 'Administrative',
+                        value: 'Administrative',
+                    },
+                    {
+                        name: 'Project',
+                        value: 'Project',
+                    },
+                    {
+                        name: 'Support',
+                        value: 'Support',
+                    },
+                ],
+                default: 'Support',
+            },
+        ],
+    },
+];
+//# sourceMappingURL=timeProperties.js.map
